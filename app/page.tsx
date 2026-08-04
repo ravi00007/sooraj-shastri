@@ -1,69 +1,190 @@
-import Image from "next/image";
+import type { Metadata } from "next"
+import Link from "next/link"
+import Image from "next/image"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
+
+import { Hero } from "@/components/hero"
+import { SectionHeading } from "@/components/section-heading"
+import { ServiceCard } from "@/components/service-card"
+import { TestimonialCard } from "@/components/testimonial-card"
+import { BlogPostCard } from "@/components/blog-post-card"
+import { buttonVariants } from "@/components/ui/button"
+import { services } from "@/data/services"
+import { testimonials } from "@/data/testimonials"
+import { blogPosts } from "@/data/blog-posts"
+import { siteConfig } from "@/data/site-config"
+import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  title: "Tantra, Jyotish & Vastu Consultations",
+  description: siteConfig.description,
+  alternates: { canonical: "/" },
+}
+
+const valueProps = [
+  {
+    title: "Astrology and tantra, combined",
+    description:
+      "Readings grounded in classical Jyotish and yantra-mantra-tantra practice — not generic sun-sign horoscopes or one-size-fits-all rituals.",
+  },
+  {
+    title: "Honest, proportionate guidance",
+    description:
+      "No fear-based upselling. Remedies, protection rituals, and gemstone recommendations only when the situation genuinely calls for them.",
+  },
+  {
+    title: `${siteConfig.consultationsGiven} consultations`,
+    description: `${siteConfig.yearsOfExperience}+ years guiding clients through site disturbances, protection needs, and major life decisions.`,
+  },
+]
 
 export default function Home() {
+  const featuredServices = services.slice(0, 3)
+  const featuredTestimonials = testimonials.slice(0, 3)
+  const recentPosts = blogPosts.slice(0, 3)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Hero />
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-3">
+          {valueProps.map((item) => (
+            <div key={item.title} className="flex gap-3">
+              <CheckCircle2
+                className="mt-0.5 size-5 shrink-0 text-primary"
+                aria-hidden
+              />
+              <div>
+                <h2 className="text-base font-semibold text-foreground">
+                  {item.title}
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border/80 bg-secondary/30 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl ring-1 ring-foreground/10 md:mx-0 mx-auto">
+              <Image
+                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=750&fit=crop&q=80"
+                alt="Sooraz Shastri"
+                fill
+                sizes="(min-width: 768px) 384px, 80vw"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-semibold tracking-wide text-primary uppercase">
+                About Sooraz Shastri
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Guidance rooted in tantra and classical Jyotish, explained
+                in plain language
+              </h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground">
+                For over {siteConfig.yearsOfExperience} years, Sooraz
+                Shastri has helped clients across India navigate site
+                disturbances, protection concerns, and major life
+                decisions through yantra-mantra-tantra and classical
+                Jyotish — always with a clear explanation of the reasoning
+                behind every reading.
+              </p>
+              <Link
+                href="/about"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "mt-6"
+                )}
+              >
+                Read the full story
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Services"
+          title="Consultations for every kind of obstacle"
+          description="From tantra sadhana and site readings to kundli analysis and gemstone guidance, each consultation is tailored to what you're actually facing."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredServices.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link href="/services" className={buttonVariants({ size: "lg" })}>
+            View All Services
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+      </section>
+
+      <section className="border-y border-border/80 bg-secondary/30 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Testimonials"
+            title="Trusted by clients across India"
+            description="A few words from clients who've consulted Sooraz Shastri for site readings, protection, and remedies."
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredTestimonials.map((testimonial) => (
+              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="From the Blog"
+          title="Learn the fundamentals of tantra & Jyotish"
+          description="Clear, practical articles on site readings, spirit disturbances, kundli reading, and more."
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {recentPosts.map((post) => (
+            <BlogPostCard key={post.slug} post={post} />
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/blog"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            Read the Blog
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-foreground py-16 text-background">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Ready to understand what&rsquo;s really going on?
+          </h2>
+          <p className="mt-4 text-base leading-7 text-background/80">
+            Book a consultation with Sooraz Shastri and get clear,
+            proportionate guidance rooted in tantra and classical Jyotish.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact"
+            className={cn(buttonVariants({ size: "lg" }), "mt-8")}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Book a Consultation
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+    </>
+  )
 }
