@@ -73,7 +73,7 @@ export default function Home() {
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl ring-1 ring-foreground/10 md:mx-0 mx-auto">
               <Image
-                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=750&fit=crop&q=80"
+                src="/images/sooraz-shastri.png"
                 alt="Sooraz Shastri"
                 fill
                 sizes="(min-width: 768px) 384px, 80vw"
